@@ -1,0 +1,12 @@
+FLARE - Flight Link Analysis & Range Evaluation
+Copyright (c) 2026 Doodle Labs. All rights reserved.
+
+1. Use. You may download, install and use FLARE free of charge, including to test and evaluate radio links in
+   commercial work.
+2. Copies. You may copy and share unmodified FLARE releases, with this license and the notices included. You may not
+   sell FLARE or distribute modified versions.
+3. Changes. You may change FLARE for your own internal use.
+4. Ownership. FLARE, its name and logos remain the property of Doodle Labs. No trademark rights are granted.
+5. No warranty. FLARE is provided "as is", without warranty of any kind. To the extent the law allows, Doodle Labs is
+   not liable for any damages arising from its use.
+6. Third-party parts keep their own licenses: see THIRD-PARTY-NOTICES.txt.

@@ -1,0 +1,54 @@
+# Publishes the GitHub release for a tag pushed by the FLARE build. The tag's commit holds that release's files
+# (archives, manifest.json, manifest.sig, NOTES.md) next to this workflow, the README and the public keys
+# (release-key*.pem). A release is published only if its signature and every archive check out, the same checks a kit
+# makes: one line of manifest.sig (one signature per line, in hex) verifies with one of the keys.
+name: publish release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+
+      - name: Signature and archives check out
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          ok=
+          n=0
+          while read -r line; do
+            [ -n "$line" ] || continue
+            n=$((n + 1))
+            printf '%s' "$line" | xxd -r -p > "$RUNNER_TEMP/sig$n.bin"
+            for key in release-key*.pem; do
+              if openssl pkeyutl -verify -pubin -inkey "$key" -rawin -in manifest.json -sigfile "$RUNNER_TEMP/sig$n.bin" >/dev/null 2>&1; then
+                echo "signature $n verifies with $key"
+                ok=1
+              fi
+            done
+          done < manifest.sig
+          [ -n "$ok" ] || { echo "::error::no signature in manifest.sig verifies with release-key*.pem"; exit 1; }
+          python3 - <<'EOF'
+          import hashlib, json, os
+          m = json.load(open("manifest.json"))
+          assert m["tag"] == os.environ["TAG"], "manifest is for %s, the tag is %s" % (m["tag"], os.environ["TAG"])
+          for name, want in m["archives"].items():
+              data = open(name, "rb").read()
+              assert len(data) == want["size"] and hashlib.sha256(data).hexdigest() == want["sha256"], name
+              print("ok", name, want["size"], "bytes")
+          EOF
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "FLARE $TAG" --notes-file NOTES.md \
+            flare-*.zip flare-*.tar.gz manifest.json manifest.sig
