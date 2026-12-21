@@ -1,0 +1,15 @@
+{
+ "archives": {
+  "flare-v19.6.tar.gz": {
+   "sha256": "6d669ebce991a9a4bbcc9664a8b9a5f8e67ae968c0983e0d2f47a346d59201f8",
+   "size": 589505
+  },
+  "flare-v19.6.zip": {
+   "sha256": "96ef28904216d0ebadf07cb7f0b65de2447a9591889d743f9854d81c1d54dbbb",
+   "size": 622375
+  }
+ },
+ "product": "FLARE",
+ "tag": "v19.6",
+ "top": "flare-v19.6"
+}
