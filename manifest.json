@@ -1,0 +1,15 @@
+{
+ "archives": {
+  "flare-v19.5.tar.gz": {
+   "sha256": "3e035546e6d4fe11081620d457e9dc3b2a27d1f86f59a4988f826cbf64d6ec59",
+   "size": 577466
+  },
+  "flare-v19.5.zip": {
+   "sha256": "6aa182e244529dd7e57d2038bdbc8f1320583829f4effbc53cb88835aa0d70a2",
+   "size": 609990
+  }
+ },
+ "product": "FLARE",
+ "tag": "v19.5",
+ "top": "flare-v19.5"
+}
