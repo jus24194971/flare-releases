@@ -21,8 +21,8 @@ Get the archive for your laptop from [flare.doodlelabs.dev](https://flare.doodle
 
 FLARE doesn't come from an app store, so the first time, your browser and your laptop ask whether you trust it. That's
 expected, and the steps below say what to click. Every script in the kit is plain text: read one before you run it if
-you like. `docs/README-FIRST.txt` in the kit is the operator's full first-run sheet (radios on another network than
-10.223.x.x, too).
+you like. `docs/README-FIRST.txt` in the kit is the operator's full first-run sheet. Radios on another network than
+10.223.x.x? Type it on FLARE's launch page, and FLARE sets this laptop's address to match.
 
 ### Windows 10 or 11
 
@@ -33,10 +33,11 @@ you like. `docs/README-FIRST.txt` in the kit is the operator's full first-run sh
    Python from python.org if it's missing and lets Python through the Windows Firewall. Answer its prompts with
    **Yes**.
 4. **"Windows protected your PC"?** Click **More info**, then **Run anyway**.
-5. **Set the radio-side address:** the Ethernet adapter the radio plugs into needs `10.223.0.100`, mask
-   `255.255.0.0`, no gateway (**Settings › Network & internet › Ethernet › IP assignment › Edit › Manual**). Setup
-   checks it but never changes an adapter itself.
-6. **Every time after that:** double-click `run-windows.bat` in the kit folder.
+5. **Start it,** now and every time after that: double-click `run-windows.bat` in the kit folder. FLARE's launch page
+   opens in your browser.
+6. **The first time, give this laptop its address:** on the launch page, under Radio network, click **Set this
+   laptop's address** and answer Windows with **Yes**. FLARE never touches Wi-Fi or the adapter that carries your
+   internet.
 
 ### Mac (macOS 11 or newer, Apple silicon or Intel)
 
