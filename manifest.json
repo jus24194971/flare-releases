@@ -1,0 +1,15 @@
+{
+ "archives": {
+  "flare-v19.13.tar.gz": {
+   "sha256": "7688c663cec22e7c89f8d1b8b0a7ef37b5f221ba2216c133128db05cfb23db90",
+   "size": 1427270
+  },
+  "flare-v19.13.zip": {
+   "sha256": "40daf481af3fa1d614afeaebf6fc7138f9d8c4241cefc69b4640beab32a487f1",
+   "size": 1471391
+  }
+ },
+ "product": "FLARE",
+ "tag": "v19.13",
+ "top": "flare-v19.13"
+}
