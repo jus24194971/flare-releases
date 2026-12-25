@@ -218,3 +218,37 @@ Copyright (c) 2017 IETF Trust and the persons identified as the document authors
 This document is subject to BCP 78 and the IETF Trust's Legal Provisions Relating to IETF Documents
 (http://trustee.ietf.org/license-info) in effect on the date of publication of this document. Please review these
 documents carefully, as they describe your rights and restrictions with respect to this document.
+
+
+Terrain heights (downloaded by the kit, not part of it)
+=======================================================
+The line of sight and the blind spots (dlmon/terrain.py) are worked out from the Terrain Tiles data set in its
+"Terrarium" format, made by Mapzen and its contributors (https://github.com/tilezen/joerd) and hosted as open data on
+Amazon S3 (https://registry.opendata.aws/terrain-tiles/). The kit loads the tiles round the test site and keeps them on
+the laptop; none ship with it. The data set asks for this attribution of its sources (written here without accents):
+
+* ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National Science
+  Foundation awards 1043681, 1559691, and 1542736;
+* Australia terrain data (c) Commonwealth of Australia (Geoscience Australia) 2017;
+* Austria terrain data (c) offene Daten Oesterreichs - Digitales Gelaendemodell (DGM) Oesterreich;
+* Canada terrain data contains information licensed under the Open Government Licence - Canada;
+* Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers;
+* Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration
+* Mexico terrain data source: INEGI, Continental relief, 2016;
+* New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand
+  Government (All rights reserved);
+* Norway terrain data (c) Kartverket;
+* United Kingdom terrain data (c) Environment Agency copyright and/or database right 2015. All rights reserved;
+* United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
+
+Their licenses: Australia and Norway CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); Austria CC BY 3.0 AT
+(https://creativecommons.org/licenses/by/3.0/at/); New Zealand CC BY 3.0 NZ
+(https://creativecommons.org/licenses/by/3.0/nz/); Canada the Open Government Licence - Canada
+(http://open.canada.ca/en/open-government-licence-canada); the United Kingdom the Open Government Licence v3.0
+(http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); Mexico INEGI's terms of free use
+(http://en.www.inegi.org.mx/inegi/terminos.html). More on each source:
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+What FLARE changes: it keeps the heights in steps of half a metre and takes the sea's floor as the sea's surface. The line
+of sight, the side views and the blind spots are its own sums from them: not for navigation, and not checked or endorsed
+by any of these sources.
