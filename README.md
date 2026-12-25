@@ -22,7 +22,8 @@ Get the archive for your laptop from [flare.doodlelabs.dev](https://flare.doodle
 FLARE doesn't come from an app store, so the first time, your browser and your laptop ask whether you trust it. That's
 expected, and the steps below say what to click. Every script in the kit is plain text: read one before you run it if
 you like. `docs/README-FIRST.txt` in the kit is the operator's full first-run sheet. Radios on another network than
-10.223.x.x? Type it on FLARE's launch page, and FLARE sets this laptop's address to match.
+10.223.x.x? Type it on FLARE's launch page, and FLARE sets this laptop's address to match. No radios at hand? Press
+**Start a practice** there: simulated radios and a guide through your first test.
 
 ### Windows 10 or 11
 
